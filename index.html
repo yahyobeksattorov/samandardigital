@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samandar Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A0F2C;
+    --navy2: #111936;
+    --accent: #4F8EF7;
+    --accent2: #A78BFA;
+    --light: #F5F7FF;
+    --muted: #8B92B3;
+    --white: #FFFFFF;
+    --card: #161D3A;
+    --border: rgba(79,142,247,0.15);
+    --glow: rgba(79,142,247,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--light);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(10,15,44,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: var(--white); letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2.2rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  nav a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--accent); color: var(--white) !important;
+    padding: 0.5rem 1.2rem; border-radius: 6px;
+    font-weight: 600 !important; font-size: 0.85rem !important;
+  }
+  .nav-cta:hover { background: #3a7be0; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 680px; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(79,142,247,0.1); border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent); font-size: 0.8rem; font-weight: 600;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 1.5rem; letter-spacing: 0.5px;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--white); margin-bottom: 1.2rem;
+    letter-spacing: -1px;
+  }
+  h1 .grad {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-desc { font-size: 1.1rem; color: var(--muted); margin-bottom: 2.5rem; max-width: 520px; line-height: 1.8; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: all .2s;
+    border: none; cursor: pointer; display: inline-block;
+  }
+  .btn-primary:hover { background: #3a7be0; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--light);
+    padding: 0.85rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: 1px solid var(--border);
+    transition: all .2s; cursor: pointer; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 3.5rem;
+    padding-top: 3rem; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800; color: var(--white);
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700;
+    color: var(--white); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-desc { color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
+
+  /* SERVICES */
+  #services { background: var(--navy2); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.8rem;
+    transition: all .3s; cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(79,142,247,0.4);
+    box-shadow: 0 8px 32px rgba(79,142,247,0.1);
+  }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem;
+  }
+  .service-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  /* ABOUT */
+  #about {
+    display: flex; gap: 5rem; align-items: center; flex-wrap: wrap;
+  }
+  .about-left { flex: 1; min-width: 280px; }
+  .about-right { flex: 1; min-width: 280px; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.9rem; color: var(--muted);
+  }
+  .feat-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(79,142,247,0.15); border: 1px solid rgba(79,142,247,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem; color: var(--accent); flex-shrink: 0; margin-top: 3px;
+  }
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .tech-tag {
+    background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.2);
+    color: var(--accent); padding: 0.35rem 0.9rem;
+    border-radius: 100px; font-size: 0.8rem; font-weight: 500;
+  }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--navy2); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .portfolio-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; transition: all .3s;
+  }
+  .portfolio-card:hover { transform: translateY(-4px); border-color: rgba(79,142,247,0.4); }
+  .p-img {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .p-img-1 { background: linear-gradient(135deg, #1a2a5e, #0d4f8c); }
+  .p-img-2 { background: linear-gradient(135deg, #1a3a2e, #0d6b4f); }
+  .p-img-3 { background: linear-gradient(135deg, #3a1a5e, #6b0d8c); }
+  .p-info { padding: 1.4rem; }
+  .p-type { font-size: 0.75rem; color: var(--accent); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .p-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .p-desc { font-size: 0.83rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 3.5rem;
+    max-width: 600px; margin: 0 auto;
+  }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.2);
+    color: var(--light); padding: 0.7rem 1.4rem; border-radius: 8px;
+    text-decoration: none; font-size: 0.875rem; font-weight: 500;
+    transition: all .2s;
+  }
+  .contact-link:hover { background: rgba(79,142,247,0.18); border-color: var(--accent); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.83rem;
+  }
+  footer strong { color: var(--accent); }
+
+  @media(max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    section { padding: 4rem 1.5rem; }
+    #about { flex-direction: column; gap: 2rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Samandar<span>.</span>Digital</div>
+  <ul>
+    <li><a href="#services">Xizmatlar</a></li>
+    <li><a href="#about">Biz haqimizda</a></li>
+    <li><a href="#portfolio">Loyihalar</a></li>
+    <li><a href="#contact" class="nav-cta">Bog'lanish</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Raqamli yechimlar</div>
+    <h1>Biznesingizni <br><span class="grad">raqamli dunyoga</span><br>olib chiqamiz</h1>
+    <p class="hero-desc">
+      Samandar Digital — mobil ilovalar, veb saytlar, Telegram botlar va zamonaviy IT yechimlar orqali biznesingizni yangi bosqichga ko'taruvchi kompaniya.
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Xizmatlarimiz</a>
+      <a href="#contact" class="btn-outline">Murojaat qilish</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10000<span>+</span></div>
+        <div class="stat-label">Tugallangan loyiha</div>
+      </div>
+      <div>
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">Yillik tajriba</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Mijoz mamnuniyati</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-label">Nima qilamiz</div>
+  <div class="section-title">Bizning xizmatlarimiz</div>
+  <p class="section-desc">Har bir biznes uchun individual yondashuv va zamonaviy texnologiyalar bilan ishlashni kafolatlaymiz.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Mobil ilovalar</h3>
+      <p>Android va iOS uchun zamonaviy, tez va qulay mobil ilovalar ishlab chiqaramiz. Flutter va React Native texnologiyalari.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>Veb saytlar</h3>
+      <p>Korporativ saytlardan tortib murakkab veb platformalargacha. Tez, SEO-optimallashtirilgan va responsive dizayn.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <h3>Telegram botlar</h3>
+      <p>Biznesingizni avtomatlashtiruvchi, mijozlar bilan muloqot qiluvchi va savdoni oshiruvchi Telegram botlar.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <h3>Fullstack yechimlar</h3>
+      <p>Backend API, ma'lumotlar bazasi, admin panel va barcha texnik yechimlarni bir joyda taqdim etamiz.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>UI/UX Dizayn</h3>
+      <p>Foydalanuvchi tajribasini yaxshilaydigan, zamonaviy va estetik interfeys dizayni yaratamiz.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Texnik qo'llab-quvvatlash</h3>
+      <p>Loyihalaringizni uzluksiz ishlashini ta'minlovchi 24/7 texnik yordam va qo'llab-quvvatlash xizmati.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-left">
+    <div class="section-label">Biz haqimizda</div>
+    <div class="section-title">Nima uchun<br>Samandar Digital?</div>
+    <p class="section-desc">Biz faqat kod yozmaymiz — sizning biznesingizni tushunib, eng samarali raqamli yechimlarni yaratamiz.</p>
+    <ul class="feature-list">
+      <li><span class="feat-dot">✓</span><span>Muddatlar doim saqlanadi — loyiha vaqtida topshiriladi</span></li>
+      <li><span class="feat-dot">✓</span><span>Har bir loyiha uchun individual yondashuv va strategiya</span></li>
+      <li><span class="feat-dot">✓</span><span>Zamonaviy texnologiyalar va eng yaxshi amaliyotlar</span></li>
+      <li><span class="feat-dot">✓</span><span>Loyiha tugagandan keyin ham qo'llab-quvvatlash</span></li>
+      <li><span class="feat-dot">✓</span><span>Shaffof narxlar va aniq shartnomalar</span></li>
+    </ul>
+  </div>
+  <div class="about-right">
+    <div class="section-label">Texnologiyalar</div>
+    <div class="section-title">Ishlatadigan<br>stack'imiz</div>
+    <div class="tech-tags">
+      <span class="tech-tag">Flutter</span>
+      <span class="tech-tag">React Native</span>
+      <span class="tech-tag">React.js</span>
+      <span class="tech-tag">Next.js</span>
+      <span class="tech-tag">Node.js</span>
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">Django</span>
+      <span class="tech-tag">PostgreSQL</span>
+      <span class="tech-tag">MongoDB</span>
+      <span class="tech-tag">Docker</span>
+      <span class="tech-tag">AWS</span>
+      <span class="tech-tag">Telegram API</span>
+      <span class="tech-tag">Firebase</span>
+      <span class="tech-tag">Figma</span>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="section-label">Ishlarimiz</div>
+  <div class="section-title">So'nggi loyihalar</div>
+  <p class="section-desc">Turli sohalar uchun yaratilgan loyihalarimizdan namunalar.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="p-img p-img-1">🛒</div>
+      <div class="p-info">
+        <div class="p-type">Mobil ilova</div>
+        <div class="p-title">E-commerce platforma</div>
+        <p class="p-desc">Flutter yordamida yaratilgan to'liq funksional online do'kon ilovasi.</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-img p-img-2">📊</div>
+      <div class="p-info">
+        <div class="p-type">Veb sayt</div>
+        <div class="p-title">Biznes boshqaruv tizimi</div>
+        <p class="p-desc">Korporativ kompaniya uchun React + Node.js asosidagi CRM tizimi.</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-img p-img-3">🤖</div>
+      <div class="p-info">
+        <div class="p-type">Telegram bot</div>
+        <div class="p-title">Savdo avtomatlashtirish boti</div>
+        <p class="p-desc">Kuniga 500+ buyurtmani avtomatik boshqaruvchi Telegram bot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Aloqa</div>
+  <div class="section-title">Loyihangizni boshlaylik!</div>
+  <div class="contact-card">
+    <p style="color: var(--muted); margin-bottom: 0.5rem; font-size: 0.95rem;">
+      Biznes g'oyangiz bormi? Biz uni reallikka aylantirishga tayyormiz. Bugun murojaat qiling!
+    </p>
+    <div class="contact-links">
+      <a href="https://t.me/samandar_digital" class="contact-link">✈️ Telegram</a>
+      <a href="mailto:yahyobeksattarov@gmail.com" class="contact-link">✉ Email</a>
+      <a href="tel:+998912291381" class="contact-link">📞 Qo'ng'iroq</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>Samandar Digital</strong>. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+</body>
+</html>
